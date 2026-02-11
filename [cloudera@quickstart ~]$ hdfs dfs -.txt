@@ -1,0 +1,112 @@
+[cloudera@quickstart ~]$ hdfs dfs -ls
+Found 4 items
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 05:18 .sparkStaging
+drwx------   - cloudera cloudera          0 2026-01-28 04:28 .staging
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 04:19 hbda
+drwxr-xr-x   - cloudera cloudera          0 2026-01-07 05:41 hbda1
+[cloudera@quickstart ~]$ hdfs dfs -mkdir amazon_ecom
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_csv/amazon_csv.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+put: `/home/cloudera/amazon_csv/amazon_csv.csv': No such file or directory
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_ecom/amazon_ecom.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -ls amazon_ecom
+Found 1 items
+-rw-r--r--   1 cloudera cloudera  828079493 2026-02-05 09:41 amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ 
+
+[cloudera@quickstart ~]$ hive
+
+Logging initialized using configuration in jar:file:/usr/lib/hive/lib/hive-common-1.1.0-cdh5.13.0.jar!/hive-log4j.properties
+WARNING: Hive CLI is deprecated and migration to Beeline is recommended.
+hive> CREATE EXTERNAL TABLE IF NOT EXISTS product_catalog (
+    >     product_id          BIGINT,
+    >     title               STRING,
+    >     bullet_points       STRING,
+    >     description         STRING,
+    >     product_type_id     INT,
+    >     product_length      DOUBLE
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/cloudera/amazon_ecom'
+    > TBLPROPERTIES ("skip.header.line.count"="1");
+OK
+Time taken: 6.145 seconds
+hive> 
+
+[cloudera@quickstart ~]$ hdfs dfs -ls
+Found 4 items
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 05:18 .sparkStaging
+drwx------   - cloudera cloudera          0 2026-01-28 04:28 .staging
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 04:19 hbda
+drwxr-xr-x   - cloudera cloudera          0 2026-01-07 05:41 hbda1
+[cloudera@quickstart ~]$ hdfs dfs -mkdir amazon_ecom
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_csv/amazon_csv.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+put: `/home/cloudera/amazon_csv/amazon_csv.csv': No such file or directory
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_ecom/amazon_ecom.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -ls amazon_ecom
+Found 1 items
+-rw-r--r--   1 cloudera cloudera  828079493 2026-02-05 09:41 amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -setrep -w 2 /user/cloudera/amazon_ecom/amazon_ecom.csv
+Replication 2 set: /user/cloudera/amazon_ecom/amazon_ecom.csv
+Waiting for /user/cloudera/amazon_ecom/amazon_ecom.csv ...........................................................................................................................................................................^C
+[cloudera@quickstart ~]$ hdfs dfs -chmod 766 /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ 
+
+[cloudera@quickstart ~]$ hdfs dfs -ls
+Found 4 items
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 05:18 .sparkStaging
+drwx------   - cloudera cloudera          0 2026-01-28 04:28 .staging
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 04:19 hbda
+drwxr-xr-x   - cloudera cloudera          0 2026-01-07 05:41 hbda1
+[cloudera@quickstart ~]$ hdfs dfs -mkdir amazon_ecom
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_csv/amazon_csv.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+put: `/home/cloudera/amazon_csv/amazon_csv.csv': No such file or directory
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_ecom/amazon_ecom.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -ls amazon_ecom
+Found 1 items
+-rw-r--r--   1 cloudera cloudera  828079493 2026-02-05 09:41 amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ 
+
+[cloudera@quickstart ~]$ hive
+
+Logging initialized using configuration in jar:file:/usr/lib/hive/lib/hive-common-1.1.0-cdh5.13.0.jar!/hive-log4j.properties
+WARNING: Hive CLI is deprecated and migration to Beeline is recommended.
+hive> CREATE EXTERNAL TABLE IF NOT EXISTS product_catalog (
+    >     product_id          BIGINT,
+    >     title               STRING,
+    >     bullet_points       STRING,
+    >     description         STRING,
+    >     product_type_id     INT,
+    >     product_length      DOUBLE
+    > )
+    > ROW FORMAT DELIMITED
+    > FIELDS TERMINATED BY ','
+    > STORED AS TEXTFILE
+    > LOCATION '/user/cloudera/amazon_ecom'
+    > TBLPROPERTIES ("skip.header.line.count"="1");
+OK
+Time taken: 6.145 seconds
+hive> 
+
+[cloudera@quickstart ~]$ hdfs dfs -ls
+Found 4 items
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 05:18 .sparkStaging
+drwx------   - cloudera cloudera          0 2026-01-28 04:28 .staging
+drwxr-xr-x   - cloudera cloudera          0 2026-01-28 04:19 hbda
+drwxr-xr-x   - cloudera cloudera          0 2026-01-07 05:41 hbda1
+[cloudera@quickstart ~]$ hdfs dfs -mkdir amazon_ecom
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_csv/amazon_csv.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+put: `/home/cloudera/amazon_csv/amazon_csv.csv': No such file or directory
+[cloudera@quickstart ~]$ hdfs dfs  -put /home/cloudera/amazon_ecom/amazon_ecom.csv /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -ls amazon_ecom
+Found 1 items
+-rw-r--r--   1 cloudera cloudera  828079493 2026-02-05 09:41 amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ hdfs dfs -setrep -w 2 /user/cloudera/amazon_ecom/amazon_ecom.csv
+Replication 2 set: /user/cloudera/amazon_ecom/amazon_ecom.csv
+Waiting for /user/cloudera/amazon_ecom/amazon_ecom.csv ...........................................................................................................................................................................^C
+[cloudera@quickstart ~]$ hdfs dfs -chmod 766 /user/cloudera/amazon_ecom/amazon_ecom.csv
+[cloudera@quickstart ~]$ 
+
+
+

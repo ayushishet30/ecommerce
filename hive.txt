@@ -1,0 +1,74 @@
+hive
+
+hive> SELECT 
+    >     product_type_id,
+    >     COUNT(*) AS product_count
+    > FROM product_catalog
+    > WHERE product_type_id IS NOT NULL
+    > GROUP BY product_type_id
+    > ORDER BY product_count DESC
+    > LIMIT 15;
+Query ID = cloudera_20260205103939_a614d79a-922c-4779-b901-98e2f649bda2
+Total jobs = 2
+Launching Job 1 out of 2
+Number of reduce tasks not specified. Estimated from input data size: 13
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+Starting Job = job_1770311518115_0003, Tracking URL = http://quickstart.cloudera:8088/proxy/application_1770311518115_0003/
+Kill Command = /usr/lib/hadoop/bin/hadoop job  -kill job_1770311518115_0003
+Hadoop job information for Stage-1: number of mappers: 4; number of reducers: 13
+2026-02-05 10:39:46,787 Stage-1 map = 0%,  reduce = 0%
+2026-02-05 10:40:02,291 Stage-1 map = 50%,  reduce = 0%, Cumulative CPU 6.82 sec
+2026-02-05 10:40:12,934 Stage-1 map = 75%,  reduce = 0%, Cumulative CPU 8.85 sec
+2026-02-05 10:40:15,271 Stage-1 map = 100%,  reduce = 0%, Cumulative CPU 12.34 sec
+2026-02-05 10:40:25,833 Stage-1 map = 100%,  reduce = 15%, Cumulative CPU 14.44 sec
+2026-02-05 10:40:32,273 Stage-1 map = 100%,  reduce = 31%, Cumulative CPU 16.44 sec
+2026-02-05 10:40:39,896 Stage-1 map = 100%,  reduce = 46%, Cumulative CPU 18.91 sec
+2026-02-05 10:40:49,258 Stage-1 map = 100%,  reduce = 62%, Cumulative CPU 21.21 sec
+2026-02-05 10:40:57,667 Stage-1 map = 100%,  reduce = 77%, Cumulative CPU 23.53 sec
+2026-02-05 10:41:05,194 Stage-1 map = 100%,  reduce = 92%, Cumulative CPU 25.79 sec
+2026-02-05 10:41:09,328 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 26.82 sec
+MapReduce Total cumulative CPU time: 26 seconds 820 msec
+Ended Job = job_1770311518115_0003
+Launching Job 2 out of 2
+Number of reduce tasks determined at compile time: 1
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+Starting Job = job_1770311518115_0004, Tracking URL = http://quickstart.cloudera:8088/proxy/application_1770311518115_0004/
+Kill Command = /usr/lib/hadoop/bin/hadoop job  -kill job_1770311518115_0004
+Hadoop job information for Stage-2: number of mappers: 1; number of reducers: 1
+2026-02-05 10:41:19,040 Stage-2 map = 0%,  reduce = 0%
+2026-02-05 10:41:25,337 Stage-2 map = 100%,  reduce = 0%, Cumulative CPU 1.41 sec
+2026-02-05 10:41:31,540 Stage-2 map = 100%,  reduce = 100%, Cumulative CPU 2.49 sec
+MapReduce Total cumulative CPU time: 2 seconds 490 msec
+Ended Job = job_1770311518115_0004
+MapReduce Jobs Launched: 
+Stage-Stage-1: Map: 4  Reduce: 13   Cumulative CPU: 26.82 sec   HDFS Read: 828533291 HDFS Write: 117222 SUCCESS
+Stage-Stage-2: Map: 1  Reduce: 1   Cumulative CPU: 2.49 sec   HDFS Read: 125504 HDFS Write: 126 SUCCESS
+Total MapReduce CPU Time Spent: 29 seconds 310 msec
+OK
+1	45707
+123	11191
+6104	9100
+99	7990
+0	7834
+804	6826
+40	5824
+129	5775
+23	4866
+112	3788
+7	3666
+114	3350
+87	3228
+6	3212
+152	3200
+Time taken: 115.569 seconds, Fetched: 15 row(s)
+hive> 
